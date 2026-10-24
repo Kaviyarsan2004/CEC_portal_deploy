@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import cecHeroImage from "../CEC_v1.png";
 
 // Inlined hero figure as a data URL to ensure visibility in preview
 const FIGURE_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABMgAAAKYCAYAAACGkMTCAAAAAXNSR0IArs4c6QAAAIRlWElmTU0AKgAAAAgABQESAAMAAAABAA" +
@@ -95,8 +96,9 @@ function buildAppConfig() {
 var APPS = buildAppConfig();
 
 var ALL_APP_KEYS = ["explore", "tradeoffs", "blender"];
-var GENERAL_EXPLORE_URL = "https://01a08c6a-9856-7a73-36b5-d62222fefeae.share.connect.posit.cloud/";
-var DEFAULT_MODE = "ccas";
+var GENERAL_EXPLORE_URL = "https://01a16ee5-e54d-2d6e-dffc-048af55f9eef.share.connect.posit.cloud/";
+var STATE_AUTHORITIES_EXPLORE_URL = "https://01a16ee5-e54d-2d6e-dffc-048af55f9eef.share.connect.posit.cloud/";
+var DEFAULT_MODE = "general";
 var MODES = [
   {
     key: "general",
@@ -107,9 +109,10 @@ var MODES = [
   {
     key: "state_authorities",
     label: "State Authorities",
-    description: "Statewide policy, equity, and planning review.",
+    description: "Statewide policy and planning review.",
     apps: ALL_APP_KEYS,
   },
+  /* Temporarily disabled stakeholders; restore when ready.
   {
     key: "ccas",
     label: "CCAs",
@@ -135,6 +138,7 @@ var MODES = [
     description: "Project feasibility, siting, interconnection, and incentive review.",
     apps: ALL_APP_KEYS,
   },
+  */
 ];
 
 
@@ -142,8 +146,62 @@ var DATASETS = [
   { key: "p3", label: "Current Policy with Zero Emissions RNG", description: "Current policy with zero-emissions renewable natural gas." },
   { key: "p3_hydrogen_80_38", label: "Current Policy", description: "Current-policy scenario." },
   { key: "p3_hi_hydrogen_nuclear_flex", label: "Current Policy Flexible Nuclear", description: "Current-policy scenario with flexible nuclear." },
+  { key: "p3_zero_nuclear", label: "Current Policy with Zero Nuclear", description: "Current-policy scenario with no nuclear generation." },
 ];
 var DEFAULT_DATASET = "p3";
+var STATES = [
+  { key: "al", label: "Alabama", locked: true },
+  { key: "ak", label: "Alaska", locked: true },
+  { key: "az", label: "Arizona", locked: true },
+  { key: "ar", label: "Arkansas", locked: true },
+  { key: "ca", label: "California", locked: true },
+  { key: "co", label: "Colorado", locked: true },
+  { key: "ct", label: "Connecticut", locked: true },
+  { key: "de", label: "Delaware", locked: true },
+  { key: "fl", label: "Florida", locked: true },
+  { key: "ga", label: "Georgia", locked: true },
+  { key: "hi", label: "Hawaii", locked: true },
+  { key: "id", label: "Idaho", locked: true },
+  { key: "il", label: "Illinois", locked: true },
+  { key: "in", label: "Indiana", locked: true },
+  { key: "ia", label: "Iowa", locked: true },
+  { key: "ks", label: "Kansas", locked: true },
+  { key: "ky", label: "Kentucky", locked: true },
+  { key: "la", label: "Louisiana", locked: true },
+  { key: "me", label: "Maine", locked: true },
+  { key: "md", label: "Maryland", locked: true },
+  { key: "ma", label: "Massachusetts", locked: true },
+  { key: "mi", label: "Michigan", locked: true },
+  { key: "mn", label: "Minnesota", locked: true },
+  { key: "ms", label: "Mississippi", locked: true },
+  { key: "mo", label: "Missouri", locked: true },
+  { key: "mt", label: "Montana", locked: true },
+  { key: "ne", label: "Nebraska", locked: true },
+  { key: "nv", label: "Nevada", locked: true },
+  { key: "nh", label: "New Hampshire", locked: true },
+  { key: "nj", label: "New Jersey", locked: true },
+  { key: "nm", label: "New Mexico", locked: true },
+  { key: "ny", label: "New York", locked: false },
+  { key: "nc", label: "North Carolina", locked: true },
+  { key: "nd", label: "North Dakota", locked: true },
+  { key: "oh", label: "Ohio", locked: true },
+  { key: "ok", label: "Oklahoma", locked: true },
+  { key: "or", label: "Oregon", locked: true },
+  { key: "pa", label: "Pennsylvania", locked: true },
+  { key: "ri", label: "Rhode Island", locked: true },
+  { key: "sc", label: "South Carolina", locked: true },
+  { key: "sd", label: "South Dakota", locked: true },
+  { key: "tn", label: "Tennessee", locked: true },
+  { key: "tx", label: "Texas", locked: true },
+  { key: "ut", label: "Utah", locked: true },
+  { key: "vt", label: "Vermont", locked: true },
+  { key: "va", label: "Virginia", locked: true },
+  { key: "wa", label: "Washington", locked: true },
+  { key: "wv", label: "West Virginia", locked: true },
+  { key: "wi", label: "Wisconsin", locked: true },
+  { key: "wy", label: "Wyoming", locked: true },
+];
+var DEFAULT_STATE = "ny";
 
 function normalizeDatasetKey(dataset) {
   var normalized = String(dataset || "").trim().toLowerCase().replace(/-/g, "");
@@ -200,7 +258,7 @@ function persistMode(mode) {
   } catch (e) {}
 }
 
-// Hero image resolver: allow ?hero=<url> or window.CEC_HERO_IMG; fallback to inline SVG
+// Hero image resolver: allow ?hero=<url> or window.CEC_HERO_IMG; default to the bundled CEC figure.
 const HERO_FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
     <rect width="1200" height="600" fill="white"/>
@@ -218,7 +276,7 @@ const HERO_IMG = (function(){
       if (window.CEC_HERO_IMG) return window.CEC_HERO_IMG;
     }
   } catch(e) {}
-  return (typeof import.meta !== "undefined" && import.meta.env ? import.meta.env.BASE_URL : "/") + "Conceptual_framework.png";
+  return cecHeroImage;
 })();
 
 // ---- UTILITIES --------------------------------------------------------------
@@ -240,6 +298,13 @@ function withAppParams(u, mode, dataset, embedded) {
   }
 }
 
+function getModuleUrl(mode, module) {
+  if (module !== "explore") return APPS[module];
+  if (mode === "general") return GENERAL_EXPLORE_URL;
+  if (mode === "state_authorities") return STATE_AUTHORITIES_EXPLORE_URL;
+  return APPS.explore;
+}
+
 function isValidHttpUrl(u) {
   if (!u) return false;
   try {
@@ -256,7 +321,7 @@ var TILES = [
     key: "explore",
     title: "Explore Solutions",
     subtitle:
-      "Browse near-cost-optimal technology pathways from capacity expansion model. Compare system cost, CO2, reliability, land use, transmission, and jobs across feasible build-outs.",
+      "Browse near-cost-optimal technology pathways from capacity expansion model. Compare system cost, CO2, reliability, land use, and transmission across feasible build-outs.",
     icon: <IconMap className="h-8 w-8" aria-hidden />,
     gradient: "from-emerald-500 via-teal-500 to-sky-500",
   },
@@ -284,19 +349,17 @@ export default function CECPortal() {
   const [isLoading, setIsLoading] = useState(false);
   const [openMeth, setOpenMeth] = useState(false);
   const [openDown, setOpenDown] = useState(false);
+  const [selectedState, setSelectedState] = useState(DEFAULT_STATE);
   const [selectedDataset, setSelectedDataset] = useState(readInitialDataset);
   const [selectedMode, setSelectedMode] = useState(readInitialMode);
   const hasSelectedMode = Boolean(selectedMode);
 
   const activeUrl = useMemo(function () {
     if (!active) return null;
-    const url = selectedMode === "general" && active === "explore"
-      ? GENERAL_EXPLORE_URL
-      : APPS[active];
+    const url = getModuleUrl(selectedMode, active);
     return withAppParams(url, selectedMode, selectedDataset, true);
   }, [active, selectedMode, selectedDataset]);
 
-  const selectedDatasetInfo = DATASETS.find(function (dataset) { return dataset.key === selectedDataset; }) || DATASETS[0];
   const selectedModeInfo = MODES.find(function (mode) { return mode.key === selectedMode; }) || null;
   const visibleTiles = TILES.filter(function (tile) {
     return selectedModeInfo && selectedModeInfo.apps.indexOf(tile.key) !== -1;
@@ -336,9 +399,6 @@ export default function CECPortal() {
             <a className="hover:text-zinc-900" href="#team">Team</a>
             <a className="hover:text-zinc-900" href="#support">Support</a>
           </nav>
-          <div className="hidden rounded-2xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 lg:block">
-            Data: {selectedDatasetInfo.label} | Stakeholder: {selectedModeInfo ? selectedModeInfo.label : "Not selected"}
-          </div>
         </div>
       </header>
 
@@ -366,8 +426,8 @@ export default function CECPortal() {
               </div>
             </div>
             <div className="relative">
-              <div className="aspect-[16/10] w-full rounded-3xl border border-zinc-200 bg-white shadow-sm">
-                <img src={HERO_IMG} alt="CEC conceptual framework" className="h-full w-full object-contain bg-white" />
+              <div className="aspect-[16/10] w-full overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm">
+                <img src={HERO_IMG} alt="CEC conceptual framework" className="h-full w-full rounded-3xl object-contain bg-white" />
               </div>
             </div>
           </div>
@@ -376,39 +436,46 @@ export default function CECPortal() {
 
       {/* Data */}
       <section id="datasets" className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div className="grid gap-5 rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm md:grid-cols-2">
           <div>
-            <h3 className="text-xl font-semibold">Explore 2040 zero-emissions scenarios</h3>
-            <p className="mt-1 text-sm text-zinc-600">
-              Compare 2040 zero-emissions scenarios. Your selected scenario is passed into every app you open.
-            </p>
+            <label htmlFor="state-selector" className="block text-sm font-semibold text-zinc-900">
+              Select a state
+            </label>
+            <select
+              id="state-selector"
+              value={selectedState}
+              onChange={function (event) { setSelectedState(event.target.value); }}
+              className="mt-3 w-full rounded-2xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-900 shadow-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            >
+              {STATES.map(function (state) {
+                return (
+                  <option
+                    key={state.key}
+                    value={state.key}
+                    disabled={state.locked}
+                    style={{ color: state.locked ? "#a1a1aa" : "#0369a1", fontWeight: state.locked ? 400 : 600 }}
+                  >
+                    {state.label}
+                  </option>
+                );
+              })}
+            </select>
           </div>
-          <span className="rounded-2xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-medium text-sky-800">
-            Selected: {selectedDatasetInfo.label}
-          </span>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {DATASETS.map(function (dataset) {
-            const activeDataset = dataset.key === selectedDataset;
-            return (
-              <button
-                key={dataset.key}
-                type="button"
-                onClick={function () { chooseDataset(dataset.key); }}
-                className={
-                  "rounded-2xl border bg-white p-4 text-left shadow-sm transition " +
-                  (activeDataset
-                    ? "border-sky-500 ring-2 ring-sky-100"
-                    : "border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50")
-                }
-                aria-pressed={activeDataset}
-              >
-                <span className="block text-sm font-semibold text-zinc-900">{dataset.label}</span>
-                <span className="mt-1 block text-sm text-zinc-600">{dataset.description}</span>
-              </button>
-            );
-          })}
+          <div>
+            <label htmlFor="scenario-selector" className="block text-sm font-semibold text-zinc-900">
+              Choose a scenario
+            </label>
+            <select
+              id="scenario-selector"
+              value={selectedDataset}
+              onChange={function (event) { chooseDataset(event.target.value); }}
+              className="mt-3 w-full rounded-2xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-900 shadow-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+            >
+              {DATASETS.map(function (dataset) {
+                return <option key={dataset.key} value={dataset.key}>{dataset.label}</option>;
+              })}
+            </select>
+          </div>
         </div>
       </section>
       {/* Modes */}
@@ -460,16 +527,13 @@ export default function CECPortal() {
           <div className="mb-6 flex items-end justify-between">
             <div>
               <h3 className="text-xl font-semibold">Choose a module</h3>
-              <p className="mt-1 text-sm text-zinc-600">Opening a module will pass dataset={selectedDataset} and stakeholder={selectedMode} to the app.</p>
             </div>
             
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {visibleTiles.map(function (t) {
-              const url = selectedMode === "general" && t.key === "explore"
-                ? GENERAL_EXPLORE_URL
-                : APPS[t.key];
+              const url = getModuleUrl(selectedMode, t.key);
               const valid = isValidHttpUrl(url);
               const launchUrl = withAppParams(url, selectedMode, selectedDataset, false);
               return (
@@ -704,7 +768,7 @@ function runConfigTests(apps, selectedMode, selectedDataset) {
   var defaultsOk = Object.values(DEFAULT_APPS).every(function (v) { return typeof v === "string" && v.length > 0; });
   res.push({ name: "Defaults present", pass: defaultsOk, message: JSON.stringify(DEFAULT_APPS) });
 
-  var modesOk = MODES.length === 6 && MODES[0].key === "general" && MODES[0].apps.length === 1 && MODES[0].apps[0] === "explore";
+  var modesOk = MODES.length === 2 && MODES[1].key === "state_authorities" && MODES[0].key === "general" && MODES[0].apps.length === 1 && MODES[0].apps[0] === "explore";
   res.push({ name: "General stakeholder is first and has Explore access", pass: modesOk, message: MODES.map(function (m) { return m.key; }).join(", ") });
 
   var datasetUrl = withAppParams(apps.explore, selectedMode, selectedDataset, true);
