@@ -10,10 +10,10 @@
         { name: "Mike Lau", role: "Student member", org: "Princeton University", linkedin: "https://www.linkedin.com/in/michaelmlau/", photo: "/assets/team/mikelau.jpeg" },
         { name: "Luan Saraiva De Brito", role: "Team member", org: "Cornell University", linkedin: "https://www.linkedin.com/in/luan-brito89/", photo: "/assets/team/luan.jpeg" },
         { name: "Shane Menezes", role: "Team member", linkedin: "https://www.linkedin.com/in/shane-menezes-a843b77/", photo: "/assets/team/shane.jpeg" },
-        { name: "Dilip Kumar", role: "Student member", org: "Binghamton University", linkedin: "https://www.linkedin.com/in/dilipkumartc/", photo: "/assets/team/dilip.jpeg" }
+        { name: "Dilip Kumar", role: "Student member", org: "Binghamton University", linkedin: "https://www.linkedin.com/in/dilipkumartc/", photo: "/assets/team/dilip.jpeg" },
+        { name: "Avdhi Pagariya", role: "Team member", org: "Binghamton University" }
       ];    </script>
         <script type="module" crossorigin src="/assets/index-BoGakBhx.js"></script>
-        <script src="https://accounts.google.com/gsi/client" async defer></script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -73,6 +73,9 @@
           #cec-gsi-gate .cg-guest-btn { height: 40px; padding: 0 20px; border-radius: 9999px; border: 1px solid #d4d4d8; background: #fff; color: var(--ink);
             font-size: 14px; font-weight: 500; cursor: pointer; transition: border-color .2s ease, background .2s ease; }
           #cec-gsi-gate .cg-guest-btn:hover { border-color: var(--em); background: #f4fbf8; }
+          #cec-gsi-gate .cg-signin-btn { height: 46px; padding: 0 28px; border: none; border-radius: 9999px; font-size: 15px; font-weight: 600; color: #fff; cursor: pointer;
+            background: linear-gradient(135deg, #10b981, #0ea5e9); box-shadow: 0 8px 22px rgba(14,165,233,.28); transition: filter .2s ease, transform .2s ease; }
+          #cec-gsi-gate .cg-signin-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
           #cec-gsi-gate .cg-modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 20px;
             background: rgba(24,24,27,.45); backdrop-filter: blur(4px); }
           #cec-gsi-gate .cg-modal.cg-open { display: flex; animation: cg-fade .25s ease; }
@@ -155,7 +158,7 @@
             border-top: 1px solid var(--line); }
           #cec-gsi-gate .cg-cta .cg-h2 { margin-top: 0; }
           #cec-gsi-gate .cg-cta p { margin-top: 14px; color: var(--muted); font-size: 17px; }
-          #cec-gsi-gate .cg-cta .cec-gsi-btn { margin-top: 30px; display: flex; justify-content: center; }
+          #cec-gsi-gate .cg-cta .cg-signin-btn { margin-top: 30px; }
           #cec-gsi-gate .cg-foot { border-top: 1px solid var(--line); padding: 30px 0 40px; font-size: 13px; color: var(--soft); line-height: 1.7; }
           #cec-gsi-gate .cg-foot a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -233,11 +236,10 @@
                   <p class="cg-lead cg-rise cg-d3">Turn models into conversations: explore pathways, make trade-offs transparent, and co-create solutions that communities can support.</p>
                   <div class="cg-rise cg-d4">
                     <div class="cg-signin">
-                      <div class="cec-gsi-btn"></div>
-                      <button type="button" class="cg-guest-btn" data-cg-guest>Continue as guest</button>
+                      <button type="button" class="cg-signin-btn" data-cg-signin>Sign in</button>
                       <a class="cg-link-btn" href="#cg-story" data-cg-scroll>Learn more &darr;</a>
                     </div>
-                    <p class="cg-note">Sign in with Google, or continue as a guest with your name and email. You'll stay signed in for this browser session.</p>
+                    <p class="cg-note">Access is limited to approved users. Sign in with your registered email address. You'll stay signed in for this browser session.</p>
                   </div>
                 </div>
 
@@ -310,26 +312,23 @@
           <section class="cg-cta">
             <div class="cg-wrap cg-reveal">
               <h2 class="cg-h2 cg-display">Ready to <span class="cg-grad">explore</span>?</h2>
-              <p>Sign in with Google to open the portal.</p>
-              <div class="cec-gsi-btn"></div>
-              <button type="button" class="cg-guest-btn" data-cg-guest style="margin-top:14px">Continue as guest</button>
+              <p>Sign in with your registered email to open the portal.</p>
+              <button type="button" class="cg-signin-btn" data-cg-signin>Sign in</button>
             </div>
           </section>
 
-          <!-- Guest sign-in modal -->
-          <div class="cg-modal" id="cg-guest-modal" role="dialog" aria-modal="true" aria-labelledby="cg-guest-title">
+          <!-- Sign-in modal (approved emails only) -->
+          <div class="cg-modal" id="cg-signin-modal" role="dialog" aria-modal="true" aria-labelledby="cg-signin-title">
             <div class="cg-modal-card">
-              <button type="button" class="cg-modal-x" id="cg-guest-close" aria-label="Close">&times;</button>
-              <h3 class="cg-display" id="cg-guest-title">Continue as guest</h3>
-              <p>No Google account? Tell us who you are and we'll let you in.</p>
-              <form id="cg-guest-form" novalidate>
-                <label for="cg-guest-name">Name</label>
-                <input id="cg-guest-name" type="text" autocomplete="name" placeholder="Your full name" maxlength="120" />
-                <label for="cg-guest-email">Email</label>
-                <input id="cg-guest-email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="160" />
-                <div class="cg-form-error" id="cg-guest-error" role="alert"></div>
+              <button type="button" class="cg-modal-x" id="cg-signin-close" aria-label="Close">&times;</button>
+              <h3 class="cg-display" id="cg-signin-title">Sign in</h3>
+              <p>Enter the email address registered for portal access.</p>
+              <form id="cg-signin-form" novalidate>
+                <label for="cg-signin-email">Email</label>
+                <input id="cg-signin-email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="160" />
+                <div class="cg-form-error" id="cg-signin-error" role="alert"></div>
                 <button type="submit" class="cg-submit">Continue to portal</button>
-                <div class="cg-form-note">Your name and email are recorded so we can see who uses the portal.</div>
+                <div class="cg-form-note">Not on the list? Email <a href="mailto:cec-team@communityenergycompass.org">cec-team@communityenergycompass.org</a> to request access.</div>
               </form>
             </div>
           </div>
@@ -363,7 +362,31 @@
         <script>
           (function () {
             var STORAGE_KEY = "cec_gsi_user";
-            var CLIENT_ID = "913791902819-3r4070h5r6i664lg09ih5qfjb7teqv93.apps.googleusercontent.com";
+
+            // ---- Approved users --------------------------------------------------
+            // Only emails listed here can open the portal. Add one { name, email } per person.
+            // Emails are matched case-insensitively. Entries with a blank email are ignored.
+            var ALLOWED_USERS = [
+              { name: "Neha Patankar", email: "npatankar@binghamton.edu" },
+              { name: "Vivek Srikrishnan", email: "" },
+              { name: "C. Lindsay Anderson", email: "" },
+              { name: "Kaviyarasan Ganesamoorthy", email: "kganesamoort@binghamton.edu" },
+              { name: "Manar Jaradat", email: "mjarada1@binghamton.edu" },
+              { name: "Xin Wang", email: "" },
+              { name: "Mike Lau", email: "" },
+              { name: "Luan Saraiva De Brito", email: "" },
+              { name: "Shane Menezes", email: "smenezes@binghamton.edu" },
+              { name: "Dilip Kumar", email: "dthirukondac@binghamton.edu" },
+              { name: "Avdhi Pagariya", email: "apagariya@binghamton.edu" }
+            ];
+            function findAllowedUser(email) {
+              var e = (email || "").trim().toLowerCase();
+              if (!e) return null;
+              for (var i = 0; i < ALLOWED_USERS.length; i++) {
+                if ((ALLOWED_USERS[i].email || "").trim().toLowerCase() === e) return ALLOWED_USERS[i];
+              }
+              return null;
+            }
             // Google Apps Script Web App URL that appends sign-ins to a Google Sheet.
             // See setup instructions provided separately. Leave blank to disable logging.
             var LOG_ENDPOINT = "https://script.google.com/macros/s/AKfycbz373-cddsCC46vU2V2-LvudocZksdj6XnXOvh16CyuwZIW-MitGFc62LzmCu47ClNc/exec";
@@ -379,7 +402,8 @@
               { name: "Mike Lau", role: "Student member", org: "Princeton University", linkedin: "https://www.linkedin.com/in/michaelmlau/", photo: "mikelau" },
               { name: "Luan Saraiva De Brito", role: "Team member", org: "Cornell University", linkedin: "https://www.linkedin.com/in/luan-brito89/", photo: "luan" },
               { name: "Shane Menezes", role: "Team member", linkedin: "https://www.linkedin.com/in/shane-menezes-a843b77/", photo: "shane" },
-              { name: "Dilip Kumar", role: "Student member", org: "Binghamton University", linkedin: "https://www.linkedin.com/in/dilipkumartc/", photo: "dilip" }
+              { name: "Dilip Kumar", role: "Student member", org: "Binghamton University", linkedin: "https://www.linkedin.com/in/dilipkumartc/", photo: "dilip" },
+              { name: "Avdhi Pagariya", role: "Team member", org: "Binghamton University", photo: "avdhi" }
             ];
             var PHOTO_EXTS = ["jpg", "jpeg", "png", "webp"];
 
@@ -396,22 +420,11 @@
                     name: user.name,
                     email: user.email,
                     picture: user.picture || "",
-                    type: user.guest ? "guest" : "google",
+                    type: "member",
                     time: new Date().toISOString(),
                   }),
                 });
               } catch (e) {}
-            }
-
-            function decodeJwt(token) {
-              var base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-              var json = decodeURIComponent(
-                atob(base64)
-                  .split("")
-                  .map(function (c) { return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2); })
-                  .join("")
-              );
-              return JSON.parse(json);
             }
 
             function initials(name, email) {
@@ -438,13 +451,15 @@
             function renderTeam() {
               var grid = document.getElementById("cg-team-grid");
               TEAM.forEach(function (m, i) {
-                var a = document.createElement("a");
+                var a = document.createElement(m.linkedin ? "a" : "div");
                 a.className = "cg-person cg-reveal";
                 a.style.transitionDelay = (i * 0.07) + "s";
-                a.href = m.linkedin;
-                a.target = "_blank";
-                a.rel = "noreferrer";
-                a.setAttribute("aria-label", m.name + " on LinkedIn");
+                if (m.linkedin) {
+                  a.href = m.linkedin;
+                  a.target = "_blank";
+                  a.rel = "noreferrer";
+                  a.setAttribute("aria-label", m.name + " on LinkedIn");
+                }
 
                 var photo = document.createElement("div");
                 photo.className = "cg-photo cg-display";
@@ -454,7 +469,7 @@
                 var go = document.createElement("span");
                 go.className = "cg-go";
                 go.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>';
-                photo.appendChild(go);
+                if (m.linkedin) photo.appendChild(go);
 
                 var name = document.createElement("div");
                 name.className = "cg-pname cg-display";
@@ -562,38 +577,33 @@
               showApp(user);
             }
 
-            function handleCredentialResponse(response) {
-              finishSignIn(decodeJwt(response.credential));
-            }
-
-            function setupGuest() {
-              var modal = document.getElementById("cg-guest-modal");
-              var form = document.getElementById("cg-guest-form");
-              var nameEl = document.getElementById("cg-guest-name");
-              var emailEl = document.getElementById("cg-guest-email");
-              var errEl = document.getElementById("cg-guest-error");
+            function setupSignIn() {
+              var modal = document.getElementById("cg-signin-modal");
+              var form = document.getElementById("cg-signin-form");
+              var emailEl = document.getElementById("cg-signin-email");
+              var errEl = document.getElementById("cg-signin-error");
 
               function open() {
                 errEl.textContent = "";
                 modal.classList.add("cg-open");
-                setTimeout(function () { nameEl.focus(); }, 50);
+                setTimeout(function () { emailEl.focus(); }, 50);
               }
               function close() { modal.classList.remove("cg-open"); }
 
-              gate.querySelectorAll("[data-cg-guest]").forEach(function (b) { b.addEventListener("click", open); });
-              document.getElementById("cg-guest-close").addEventListener("click", close);
+              gate.querySelectorAll("[data-cg-signin]").forEach(function (b) { b.addEventListener("click", open); });
+              document.getElementById("cg-signin-close").addEventListener("click", close);
               modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
               document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
 
               form.addEventListener("submit", function (e) {
                 e.preventDefault();
-                var name = nameEl.value.trim().replace(/\s+/g, " ");
                 var email = emailEl.value.trim();
-                if (!name) { errEl.textContent = "Please enter your name."; nameEl.focus(); return; }
                 if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { errEl.textContent = "Please enter a valid email address."; emailEl.focus(); return; }
+                var person = findAllowedUser(email);
+                if (!person) { errEl.textContent = "This email isn't on the approved access list."; emailEl.focus(); return; }
                 close();
                 form.reset();
-                finishSignIn({ name: name, given_name: name.split(" ")[0], email: email, picture: "", guest: true });
+                finishSignIn({ name: person.name, given_name: person.name.split(" ")[0], email: email.toLowerCase(), picture: "" });
               });
             }
 
@@ -608,33 +618,19 @@
             document.getElementById("cec-gsi-signout").addEventListener("click", function () {
               try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
               window.CEC_USER = null;
-              if (window.google && window.google.accounts) {
-                window.google.accounts.id.disableAutoSelect();
-              }
               showGate();
             });
 
             function init() {
-              if (!window.google || !window.google.accounts) {
-                setTimeout(init, 50);
-                return;
-              }
-              window.google.accounts.id.initialize({
-                client_id: CLIENT_ID,
-                callback: handleCredentialResponse,
-              });
-              gate.querySelectorAll(".cec-gsi-btn").forEach(function (el) {
-                window.google.accounts.id.renderButton(el, { theme: "outline", size: "large", text: "signin_with", shape: "pill", width: 260 });
-              });
-
               var stored = null;
               try { stored = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null"); } catch (e) {}
-              if (stored) {
+              // Re-check the stored session against the current allowlist.
+              if (stored && findAllowedUser(stored.email)) {
                 window.CEC_USER = stored;
                 showApp(stored);
               } else {
+                try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
                 showGate();
-                window.google.accounts.id.prompt();
               }
             }
 
@@ -651,7 +647,7 @@
 
             renderTeam();
             setupGate();
-            setupGuest();
+            setupSignIn();
             document.getElementById("root").style.display = "none";
             init();
           })();
