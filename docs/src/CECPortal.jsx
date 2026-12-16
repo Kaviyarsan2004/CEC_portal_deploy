@@ -95,9 +95,12 @@ function buildAppConfig() {
 
 var APPS = buildAppConfig();
 
-var ALL_APP_KEYS = ["explore", "tradeoffs", "blender"];
+// Explore Tradeoffs and Preference Blender are hidden for now.
+// To show them again, add "tradeoffs" and "blender" back to this list.
+var ALL_APP_KEYS = ["explore"];
 var GENERAL_EXPLORE_URL = "https://01a16ee5-e54d-2d6e-dffc-048af55f9eef.share.connect.posit.cloud/";
-var STATE_AUTHORITIES_EXPLORE_URL = "https://01a16ee5-e54d-2d6e-dffc-048af55f9eef.share.connect.posit.cloud/";
+var STATE_AUTHORITIES_EXPLORE_URL = "https://01a2804f-e011-3156-26d9-d463457e6aa6.share.connect.posit.cloud/";
+var IDAS_EXPLORE_URL = "https://01a18906-ef6a-132b-4bfb-e1b0ec2c5bf7.share.connect.posit.cloud/";
 var DEFAULT_MODE = "general";
 var MODES = [
   {
@@ -300,6 +303,7 @@ function getModuleUrl(mode, module) {
   if (module !== "explore") return APPS[module];
   if (mode === "general") return GENERAL_EXPLORE_URL;
   if (mode === "state_authorities") return STATE_AUTHORITIES_EXPLORE_URL;
+  if (mode === "idas") return IDAS_EXPLORE_URL;
   return APPS.explore;
 }
 
