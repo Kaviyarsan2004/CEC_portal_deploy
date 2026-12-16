@@ -389,14 +389,6 @@ export default function CECPortal() {
               <p className="text-xs text-zinc-600">Decision support for equitable, resilient clean energy build-outs</p>
             </div>
           </div>
-          <nav className="hidden gap-6 text-sm font-medium text-zinc-700 md:flex">
-            <a className="hover:text-zinc-900" href="#datasets">Data</a>
-            <a className="hover:text-zinc-900" href="#modes">Stakeholders</a>
-            {hasSelectedMode && <a className="hover:text-zinc-900" href="#tiles">Apps</a>}
-            <a className="hover:text-zinc-900" href="#about">About</a>
-            <a className="hover:text-zinc-900" href="#team">Team</a>
-            <a className="hover:text-zinc-900" href="#support">Support</a>
-          </nav>
         </div>
       </header>
 

@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ALLOWED_USERS } from "./accessList.js";
+import Landing from "./landing/Landing.jsx";
 
 // Client-side access gate: only emails in ALLOWED_USERS can open the portal.
 // This is a convenience gate, not security: the list ships with the page.
@@ -26,6 +27,18 @@ export default function AccessGate({ children }) {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  function openSignIn() {
+    setError("");
+    setOpen(true);
+  }
 
   function signIn(e) {
     e.preventDefault();
@@ -71,51 +84,40 @@ export default function AccessGate({ children }) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-50 px-4 text-zinc-900">
-      <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm">
-        <h1 className="text-2xl font-semibold tracking-tight">Community Energy Compass</h1>
-        <p className="mt-2 text-sm text-zinc-600">
-          Access is limited to approved users. Sign in with your registered email address.
-        </p>
-
-        {!open ? (
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className="mt-6 w-full rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-zinc-800"
-          >
-            Sign in
-          </button>
-        ) : (
-          <form onSubmit={signIn} noValidate className="mt-6 space-y-3">
-            <label htmlFor="access-email" className="block text-sm font-medium">
-              Email
-            </label>
-            <input
-              id="access-email"
-              type="email"
-              autoComplete="email"
-              autoFocus
-              maxLength={160}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm"
-              placeholder="you@example.edu"
-            />
-            {error && (
-              <p role="alert" className="text-sm text-red-600">
-                {error}
-              </p>
-            )}
-            <button type="submit" className="w-full rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-zinc-800">
-              Continue to portal
-            </button>
-            <p className="text-xs text-zinc-500">
-              Not on the list? Contact the project team to request access.
-            </p>
-          </form>
-        )}
-      </div>
-    </div>
+    <Landing onSignIn={openSignIn}>
+      {open && (
+        <div
+          className="cg-modal cg-open"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="access-title"
+          onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
+        >
+          <div className="cg-modal-card">
+            <button type="button" className="cg-modal-x" onClick={() => setOpen(false)} aria-label="Close">&times;</button>
+            <h3 className="cg-display" id="access-title">Sign in</h3>
+            <p>Enter the email address registered for portal access.</p>
+            <form onSubmit={signIn} noValidate>
+              <label htmlFor="access-email">Email</label>
+              <input
+                id="access-email"
+                type="email"
+                autoComplete="email"
+                autoFocus
+                maxLength={160}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+              />
+              <div className="cg-form-error" role="alert">{error}</div>
+              <button type="submit" className="cg-submit">Continue to portal</button>
+              <div className="cg-form-note">
+                Not on the list? Email <a href="mailto:cec-team@communityenergycompass.org">cec-team@communityenergycompass.org</a> to request access.
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </Landing>
   );
 }
