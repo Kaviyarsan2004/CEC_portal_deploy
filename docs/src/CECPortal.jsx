@@ -112,7 +112,6 @@ var MODES = [
     description: "Statewide policy and planning review.",
     apps: ALL_APP_KEYS,
   },
-  /* Temporarily disabled stakeholders; restore when ready.
   {
     key: "ccas",
     label: "CCAs",
@@ -138,7 +137,6 @@ var MODES = [
     description: "Project feasibility, siting, interconnection, and incentive review.",
     apps: ALL_APP_KEYS,
   },
-  */
 ];
 
 
